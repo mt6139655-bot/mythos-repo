@@ -1,0 +1,83 @@
+
+<section class="search-page">
+
+  <div class="search-hero">
+    <span class="eyebrow">✦ THE MYTHOS ARCHIVE</span>
+
+    <h1>Explore the <span>Unknown.</span></h1>
+
+    <p>
+      Search through ancient legends, forgotten gods,
+      and mysterious stories from around the world.
+    </p>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search by myth, civilization, or category..."
+        [(ngModel)]="searchTerm">
+    </div>
+  </div>
+
+  <div class="search-results">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">DISCOVER STORIES</span>
+        <h2>Explore <span>Myths</span></h2>
+      </div>
+
+      <span class="result-count">
+        {{ filteredMyths.length }} STORIES FOUND
+      </span>
+    </div>
+
+    <div class="categories">
+      <button
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    </div>
+
+    <div class="myths-grid">
+
+      <article class="myth-card" *ngFor="let myth of filteredMyths">
+
+        <div class="myth-image">
+          <img [src]="myth.image" [alt]="myth.title">
+          <span class="myth-tag">{{ myth.tag }}</span>
+        </div>
+
+        <div class="myth-info">
+
+          <span class="civilization">
+            {{ myth.civilization }}
+          </span>
+
+          <h3>{{ myth.title }}</h3>
+
+          <p>{{ myth.description }}</p>
+
+          <a [routerLink]="['/myths', myth.id]">
+            Discover story <span>↗</span>
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="empty-state" *ngIf="filteredMyths.length === 0">
+      <span>✧</span>
+      <h3>No stories found</h3>
+      <p>Try another search or choose a different civilization.</p>
+    </div>
+
+  </div>
+
+</section>
+

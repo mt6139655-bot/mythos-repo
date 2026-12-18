@@ -1,0 +1,72 @@
+
+<section class="auth-page">
+  <div class="auth-card">
+
+    <a routerLink="/home" class="auth-logo">
+      <span>✦</span> MYTHOS
+    </a>
+
+    <span class="eyebrow">JOIN THE ARCHIVE</span>
+
+    <h1>Create Your <span>Account.</span></h1>
+
+    <p class="subtitle">
+      Become part of a world filled with ancient stories.
+    </p>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm">
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Enter your full name"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+          email>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Create a password"
+          required
+          minlength="8">
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <p class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <button type="submit" [disabled]="registerForm.invalid || isLoading">
+        {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+      </button>
+
+    </form>
+
+    <p class="signup-text">
+      Already have an account?
+      <a routerLink="/login">Sign In</a>
+    </p>
+
+  </div>
+</section>
+

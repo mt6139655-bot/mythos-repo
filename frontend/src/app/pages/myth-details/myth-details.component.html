@@ -1,0 +1,71 @@
+
+<section class="details-page" *ngIf="myth">
+
+  <div class="details-container">
+
+    <a routerLink="/home" class="back-link">← Back to Archive</a>
+
+    <div class="myth-hero">
+      <img [src]="myth.image" [alt]="myth.title">
+
+      <div class="hero-overlay">
+        <span class="myth-category">
+          {{ myth.civilization }} MYTHOLOGY
+        </span>
+
+        <h1>{{ myth.title }}</h1>
+
+        <p>{{ myth.subtitle }} · {{ myth.civilization }} Civilization</p>
+      </div>
+    </div>
+
+    <div class="details-content">
+
+      <article class="story-content">
+        <span class="eyebrow">THE STORY</span>
+
+        <h2>{{ myth.heading }}</h2>
+
+        <p *ngFor="let paragraph of myth.story">
+          {{ paragraph }}
+        </p>
+      </article>
+
+      <aside class="myth-info-card">
+        <span class="eyebrow">MYTH INFORMATION</span>
+
+        <div class="info-item">
+          <span>Origin</span>
+          <strong>{{ myth.civilization }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Category</span>
+          <strong>{{ myth.category }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Known As</span>
+          <strong>{{ myth.knownAs }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Symbol</span>
+          <strong>{{ myth.symbol }}</strong>
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="details-page" *ngIf="!myth">
+  <div class="details-container">
+    <h2>Myth Not Found</h2>
+    <p>This story does not exist in our archive.</p>
+    <a routerLink="/home" class="back-link">← Back to Archive</a>
+  </div>
+</section>
+

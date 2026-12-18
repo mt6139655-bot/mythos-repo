@@ -1,0 +1,112 @@
+
+<section class="contributor-page">
+
+  <div class="contributor-hero">
+    <span class="eyebrow">✦ SHARE YOUR KNOWLEDGE</span>
+    <h1>Your Story Deserves <span>To Be Told.</span></h1>
+    <p>
+      Contribute a legend, preserve a forgotten tale,
+      and become part of the Mythos archive.
+    </p>
+  </div>
+
+  <div class="submission-container">
+
+    <div class="form-heading">
+      <span class="eyebrow">NEW CONTRIBUTION</span>
+      <h2>Submit a <span>Myth</span></h2>
+      <p>Share the details of the story you want to add to our archive.</p>
+    </div>
+
+    <form (ngSubmit)="submitStory()" #storyForm="ngForm">
+
+      <div class="form-group">
+        <label>Myth Title *</label>
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="submission.title"
+          placeholder="Enter the myth title"
+          required>
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label>Civilization *</label>
+          <select
+            name="civilization"
+            [(ngModel)]="submission.civilization"
+            required>
+            <option value="" disabled>Select civilization</option>
+            <option *ngFor="let civilization of civilizations"
+                    [value]="civilization">
+              {{ civilization }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select
+            name="category"
+            [(ngModel)]="submission.category"
+            required>
+            <option value="" disabled>Select category</option>
+            <option *ngFor="let category of categories"
+                    [value]="category">
+              {{ category }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>Short Description *</label>
+        <textarea
+          name="description"
+          [(ngModel)]="submission.description"
+          placeholder="Write a brief introduction to your myth..."
+          rows="3"
+          required>
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Full Story *</label>
+        <textarea
+          name="story"
+          [(ngModel)]="submission.story"
+          placeholder="Tell the complete story..."
+          rows="8"
+          required>
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Image URL</label>
+        <input
+          type="url"
+          name="image"
+          [(ngModel)]="submission.image"
+          placeholder="https://example.com/image.jpg">
+        <span class="field-hint">Optional: Add an image link related to your story.</span>
+      </div>
+
+      <div class="submission-note">
+        <span>✦</span>
+        <p>
+          Your contribution will be reviewed by the Mythos team
+          before appearing in the public archive.
+        </p>
+      </div>
+
+      <button type="submit">Submit for Review <span>↗</span></button>
+
+    </form>
+
+  </div>
+
+</section>
+

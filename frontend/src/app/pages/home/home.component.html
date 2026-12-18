@@ -1,0 +1,79 @@
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">✦ EXPLORE THE UNKNOWN</span>
+    <h1>Every Myth Has<br>A <span>Story.</span></h1>
+    <p>
+      Discover ancient legends, forgotten gods, and mysterious tales
+      from civilizations across the world.
+    </p>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search myths or civilizations..."
+        [(ngModel)]="searchTerm">
+    </div>
+
+    <a href="#discover" class="explore-btn">Explore Myths ↗</a>
+  </div>
+
+  <div class="hero-decoration">
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+    <span class="hero-symbol">✧</span>
+    <span class="hero-caption">ANCIENT STORIES<br>ETERNAL MYSTERIES</span>
+  </div>
+</section>
+
+<section class="discover-section" id="discover">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">THE ARCHIVE</span>
+      <h2>Discover <span>Myths</span></h2>
+      <p>Explore stories that shaped human imagination.</p>
+    </div>
+    <span class="result-count">{{ filteredMyths.length }} STORIES</span>
+  </div>
+
+  <div class="categories">
+    <button
+      *ngFor="let category of categories"
+      [class.active]="selectedCategory === category"
+      (click)="selectCategory(category)">
+      {{ category }}
+    </button>
+  </div>
+
+  <div class="myths-grid">
+    <article class="myth-card" *ngFor="let myth of filteredMyths">
+      <div class="myth-image">
+        <img [src]="myth.image" [alt]="myth.title">
+        <span class="myth-tag">{{ myth.tag }}</span>
+      </div>
+
+      <div class="myth-info">
+        <span class="civilization">{{ myth.civilization }}</span>
+        <h3>{{ myth.title }}</h3>
+        <p>{{ myth.description }}</p>
+
+        <a [routerLink]="['/myths', myth.id]">
+          Discover story <span>↗</span>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredMyths.length === 0">
+    <h3>No stories found</h3>
+    <p>Try another search or civilization.</p>
+  </div>
+</section>
+
+<section class="quote-section">
+  <span>✦ A WORLD OF STORIES</span>
+  <h2>"The past is never truly forgotten."</h2>
+  <p>Every civilization leaves behind a story worth discovering.</p>
+</section>
+

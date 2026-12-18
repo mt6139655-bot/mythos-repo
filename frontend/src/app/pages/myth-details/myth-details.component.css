@@ -1,0 +1,170 @@
+.details-page {
+  min-height: 100vh;
+  background: #17151F;
+  padding: 55px 7% 90px;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.details-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.back-link {
+  display: inline-block;
+  color: #C6A8FF;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 28px;
+  transition: 0.3s;
+}
+
+.back-link:hover {
+  color: white;
+  transform: translateX(-4px);
+}
+
+.myth-hero {
+  height: 430px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  margin-bottom: 55px;
+}
+
+.myth-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 55px;
+  background: linear-gradient(
+    to top,
+    rgba(23, 21, 31, 0.95),
+    transparent 75%
+  );
+}
+
+.myth-category,
+.eyebrow {
+  color: #C6A8FF;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.hero-overlay h1 {
+  font-size: 48px;
+  margin: 18px 0 12px;
+}
+
+.hero-overlay h1 span,
+.story-content h2 span {
+  color: #C6A8FF;
+}
+
+.hero-overlay p {
+  color: #d0cadc;
+  font-size: 14px;
+}
+
+.details-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.story-content h2 {
+  font-size: 32px;
+  margin: 18px 0 25px;
+  line-height: 1.4;
+}
+
+.story-content p {
+  color: #aaa5b8;
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.myth-info-card {
+  background: #201d2b;
+  border: 1px solid rgba(198, 168, 255, 0.15);
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.myth-info-card > .eyebrow {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(198, 168, 255, 0.12);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item span {
+  color: #888195;
+  font-size: 12px;
+}
+
+.info-item strong {
+  color: #eeeaf5;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .details-page {
+    padding: 35px 5% 60px;
+  }
+
+  .myth-hero {
+    height: 350px;
+  }
+
+  .hero-overlay {
+    padding: 25px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 34px;
+  }
+
+  .details-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .story-content h2 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 450px) {
+  .myth-hero {
+    height: 300px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 28px;
+  }
+}

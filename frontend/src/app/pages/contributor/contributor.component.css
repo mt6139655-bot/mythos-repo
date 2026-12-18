@@ -1,0 +1,200 @@
+
+.contributor-page {
+  min-height: 100vh;
+  background: #17151F;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 90px;
+}
+
+.contributor-hero {
+  text-align: center;
+  padding: 85px 20px 75px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(118, 81, 181, 0.22), transparent 65%),
+    #17151F;
+  border-bottom: 1px solid rgba(198, 168, 255, 0.12);
+}
+
+.eyebrow {
+  color: #C6A8FF;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.contributor-hero h1 {
+  font-size: 45px;
+  margin: 22px 0 15px;
+  line-height: 1.3;
+}
+
+.contributor-hero h1 span,
+.form-heading h2 span {
+  color: #C6A8FF;
+}
+
+.contributor-hero p {
+  max-width: 550px;
+  margin: auto;
+  color: #aaa5b8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.submission-container {
+  width: 100%;
+  max-width: 780px;
+  margin: 65px auto 0;
+  padding: 45px;
+  box-sizing: border-box;
+  background: #201d2b;
+  border: 1px solid rgba(198, 168, 255, 0.15);
+  border-radius: 16px;
+}
+
+.form-heading {
+  margin-bottom: 35px;
+}
+
+.form-heading h2 {
+  font-size: 30px;
+  margin: 13px 0;
+}
+
+.form-heading p {
+  color: #9690a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  color: #e5e0ee;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  background: #17151F;
+  border: 1px solid #393347;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #7651B5;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #716b7e;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group select option {
+  background: #201d2b;
+  color: white;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.field-hint {
+  color: #777184;
+  font-size: 11px;
+}
+
+.submission-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px;
+  margin: 10px 0 25px;
+  background: rgba(118, 81, 181, 0.12);
+  border: 1px solid rgba(198, 168, 255, 0.16);
+  border-radius: 8px;
+}
+
+.submission-note span {
+  color: #C6A8FF;
+  font-size: 18px;
+}
+
+.submission-note p {
+  color: #aaa5b8;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.submission-container button {
+  width: 100%;
+  padding: 16px;
+  background: #7651B5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submission-container button:hover {
+  background: #8c68ca;
+  transform: translateY(-2px);
+}
+
+.submission-container button span {
+  margin-left: 8px;
+}
+
+@media (max-width: 650px) {
+  .contributor-hero {
+    padding: 65px 20px;
+  }
+
+  .contributor-hero h1 {
+    font-size: 32px;
+  }
+
+  .submission-container {
+    width: calc(100% - 30px);
+    padding: 28px 20px;
+    margin-top: 35px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

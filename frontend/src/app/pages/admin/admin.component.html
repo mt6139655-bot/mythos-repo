@@ -1,0 +1,183 @@
+
+<section class="admin-page">
+
+  <div class="admin-header">
+    <div>
+      <span class="eyebrow">✦ MYTHOS CONTROL CENTER</span>
+      <h1>Admin <span>Dashboard</span></h1>
+      <p>Manage the archive and review community contributions.</p>
+    </div>
+
+    <span class="admin-badge">ADMIN PANEL</span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <span>{{ stat.label }}</span>
+      <h2>{{ stat.value }}</h2>
+      <div class="stat-decoration">✦</div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+
+    <div class="dashboard-tabs">
+      <button
+        [class.active]="activeTab === 'submissions'"
+        (click)="selectTab('submissions')">
+        Submissions
+      </button>
+
+      <button
+        [class.active]="activeTab === 'users'"
+        (click)="selectTab('users')">
+        User Management
+      </button>
+    </div>
+
+    <!-- SUBMISSIONS TAB -->
+    <div *ngIf="activeTab === 'submissions'">
+
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">CONTENT MANAGEMENT</span>
+          <h2>Community <span>Submissions</span></h2>
+        </div>
+
+        <span class="submission-count">
+          {{ submissions.length }} SUBMISSIONS
+        </span>
+      </div>
+
+      <div class="submissions-table">
+
+        <div class="table-header">
+          <span>MYTH DETAILS</span>
+          <span>CONTRIBUTOR</span>
+          <span>STATUS</span>
+          <span>ACTIONS</span>
+        </div>
+
+        <div class="table-row" *ngFor="let submission of submissions">
+
+          <div class="myth-details">
+            <strong>{{ submission.title }}</strong>
+            <span>
+              {{ submission.civilization }} · {{ submission.category }}
+            </span>
+          </div>
+
+          <span class="contributor-name">
+            {{ submission.contributor }}
+          </span>
+
+          <span
+            class="status"
+            [class.approved]="submission.status === 'Approved'">
+            {{ submission.status }}
+          </span>
+
+          <div class="actions">
+            <button
+              class="approve-btn"
+              *ngIf="submission.status === 'Pending'"
+              (click)="approveSubmission(submission.id)">
+              Approve
+            </button>
+
+            <button
+              class="reject-btn"
+              (click)="rejectSubmission(submission.id)">
+              Reject
+            </button>
+          </div>
+
+        </div>
+
+        <div class="empty-state" *ngIf="submissions.length === 0">
+          <span>✧</span>
+          <h3>No submissions available</h3>
+          <p>All community contributions have been reviewed.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div *ngIf="activeTab === 'users'">
+
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+          <h2>Manage <span>Users</span></h2>
+        </div>
+
+        <span class="submission-count">
+          {{ users.length }} USERS
+        </span>
+      </div>
+
+      <p class="error-message" *ngIf="userError">
+        {{ userError }}
+      </p>
+
+      <p class="success-message" *ngIf="userSuccess">
+        {{ userSuccess }}
+      </p>
+
+      <div class="empty-state" *ngIf="isLoadingUsers">
+        <p>Loading users...</p>
+      </div>
+
+      <div class="submissions-table" *ngIf="!isLoadingUsers && users.length > 0">
+
+        <div class="users-table-header">
+          <span>USER</span>
+          <span>EMAIL ADDRESS</span>
+          <span>CURRENT ROLE</span>
+          <span>CHANGE ROLE</span>
+        </div>
+
+        <div class="users-table-row" *ngFor="let user of users">
+
+          <div class="myth-details">
+            <strong>{{ user.name }}</strong>
+            <span>Account #{{ user.id }}</span>
+          </div>
+
+          <span class="contributor-name">
+            {{ user.email }}
+          </span>
+
+          <span class="role-badge" [class.admin-role]="user.role === 'ADMIN'">
+            {{ user.role }}
+          </span>
+
+          <div class="role-action">
+            <select
+              [value]="user.role"
+              (change)="changeRole(user, $any($event.target).value)">
+              <option value="READER">Reader</option>
+              <option value="CONTRIBUTOR">Contributor</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div
+        class="empty-state"
+        *ngIf="!isLoadingUsers && users.length === 0 && !userError">
+        <span>✧</span>
+        <h3>No users found</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+

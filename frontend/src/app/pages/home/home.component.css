@@ -1,0 +1,342 @@
+:host {
+  display: block;
+  background: #17151f;
+  color: #f5f0ff;
+  min-height: 100vh;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 90px 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  background: radial-gradient(circle at 80% 45%, #39245d 0%, #211a30 35%, #17151f 75%);
+}
+
+.hero-content {
+  max-width: 590px;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #b99af5;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.08;
+  margin: 22px 0;
+  font-weight: 800;
+}
+
+.hero h1 span,
+.section-heading h2 span {
+  color: #b99af5;
+}
+
+.hero p,
+.section-heading p {
+  color: #aaa2b8;
+  line-height: 1.8;
+  max-width: 470px;
+}
+
+.search-box {
+  margin: 28px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 430px;
+  padding: 14px 18px;
+  border: 1px solid #514269;
+  border-radius: 9px;
+  background: #211d2c;
+}
+
+.search-box span {
+  color: #b99af5;
+  font-size: 25px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #827a91;
+}
+
+.explore-btn {
+  display: inline-block;
+  background: #7651b5;
+  color: white;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.explore-btn:hover {
+  background: #916bd0;
+  transform: translateY(-2px);
+}
+
+.hero-decoration {
+  width: 350px;
+  height: 350px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle {
+  position: absolute;
+  border: 1px solid #8f6acb55;
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 300px;
+  height: 300px;
+}
+
+.circle-two {
+  width: 220px;
+  height: 220px;
+  border-color: #b99af577;
+}
+
+.hero-symbol {
+  color: #c6a8ff;
+  font-size: 110px;
+  text-shadow: 0 0 50px #a16be9;
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: #b99af5;
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 2;
+  text-align: right;
+}
+
+.discover-section {
+  padding: 75px 9%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.section-heading h2 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.result-count {
+  color: #a99dbd;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding-bottom: 12px;
+}
+
+.categories {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 35px 0;
+}
+
+.categories button {
+  border: 1px solid #41364f;
+  background: #211d2c;
+  color: #bcb3c9;
+  padding: 10px 21px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.categories button:hover,
+.categories button.active {
+  background: #7651b5;
+  color: white;
+  border-color: #7651b5;
+}
+
+.myths-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.myth-card {
+  background: #211d2c;
+  border: 1px solid #342b42;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.myth-card:hover {
+  transform: translateY(-6px);
+  border-color: #7651b5;
+}
+
+.myth-image {
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.myth-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.myth-card:hover img {
+  transform: scale(1.06);
+}
+
+.myth-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #7651b5;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.myth-info {
+  padding: 22px;
+}
+
+.civilization {
+  color: #b99af5;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.myth-info h3 {
+  font-size: 19px;
+  margin: 12px 0;
+}
+
+.myth-info p {
+  color: #a59caf;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 65px;
+}
+
+.myth-info a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #c6a8ff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.myth-info a span {
+  margin-left: 5px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #b99af5;
+}
+
+.quote-section {
+  text-align: center;
+  padding: 75px 20px;
+  background: #211b2d;
+}
+
+.quote-section > span {
+  color: #b99af5;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.quote-section h2 {
+  font-size: clamp(22px, 4vw, 36px);
+  margin: 22px 0;
+}
+
+.quote-section p {
+  color: #aaa2b8;
+}
+
+@media (max-width: 900px) {
+  .myths-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-decoration {
+    width: 250px;
+    height: 250px;
+  }
+
+  .circle-one {
+    width: 230px;
+    height: 230px;
+  }
+
+  .circle-two {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 65px 7%;
+    min-height: 420px;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .discover-section {
+    padding: 55px 7%;
+  }
+
+  .myths-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .section-heading h2 {
+    font-size: 32px;
+  }
+}

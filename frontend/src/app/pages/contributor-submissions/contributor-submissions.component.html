@@ -1,0 +1,58 @@
+
+<section class="submissions-page">
+
+  <div class="submissions-hero">
+    <span class="eyebrow">✦ YOUR CONTRIBUTIONS</span>
+    <h1>My <span>Submissions.</span></h1>
+    <p>Track your stories and follow their journey into the Mythos archive.</p>
+  </div>
+
+  <div class="submissions-container">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">CONTRIBUTOR CENTER</span>
+        <h2>Your Submitted <span>Stories</span></h2>
+      </div>
+
+      <a routerLink="/contributor" class="new-submission-btn">
+        + Submit a Myth
+      </a>
+    </div>
+
+    <div class="submission-list">
+
+      <article class="submission-card" *ngFor="let submission of submissions">
+
+        <div class="story-icon">✧</div>
+
+        <div class="story-details">
+          <h3>{{ submission.title }}</h3>
+          <p>
+            {{ submission.civilization }} · {{ submission.category }}
+          </p>
+          <span>Submitted on {{ submission.date }}</span>
+        </div>
+
+        <div class="story-status"
+          [class.pending]="submission.status === 'Pending'"
+          [class.approved]="submission.status === 'Approved'"
+          [class.rejected]="submission.status === 'Rejected'">
+          {{ submission.status }}
+        </div>
+
+      </article>
+
+    </div>
+
+    <div class="empty-state" *ngIf="submissions.length === 0">
+      <span>✧</span>
+      <h3>No submissions yet</h3>
+      <p>Your stories will appear here once you submit them.</p>
+      <a routerLink="/contributor">Share Your First Story</a>
+    </div>
+
+  </div>
+
+</section>
+
